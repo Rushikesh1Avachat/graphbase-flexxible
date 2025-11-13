@@ -1,8 +1,13 @@
-import type { NextConfig } from "next";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+    reactCompiler:true,
+    images: {
+        domains: ['lh3.googleusercontent.com', 'res.cloudinary.com', 'task.com']
+    },
+    experimental: {
+        serverComponentsExternalPackages: ['cloudinary', 'graphql-request']
+    },
 
-const nextConfig: NextConfig = {
-  /* config options here */
-  reactCompiler: true,
-};
+}
 
-export default nextConfig;
+module.exports = nextConfig;

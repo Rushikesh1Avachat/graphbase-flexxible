@@ -1,26 +1,121 @@
+/* Import Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -------------------------------------------------------
+   Base styles
+------------------------------------------------------- */
+@layer base {
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "Inter", sans-serif;
+        @apply bg-white text-gray-900;
+    }
+
+    ::-webkit-scrollbar {
+        width: 5px;
+        height: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-400 rounded-lg;
+    }
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* -------------------------------------------------------
+   Custom classes (inside Tailwind layers)
+------------------------------------------------------- */
+@layer components {
+    /* FLEX HELPERS */
+    .flexCenter {
+        @apply flex justify-center items-center;
+    }
+
+    .flexBetween {
+        @apply flex justify-between items-center;
+    }
+
+    .flexStart {
+        @apply flex justify-start items-center;
+    }
+
+    /* TEXT */
+    .text-small {
+        @apply text-sm font-medium;
+    }
+
+    .paddings {
+        @apply lg:px-20 py-6 px-5;
+    }
+
+    /* MODAL */
+    .modal {
+        @apply fixed z-10 left-0 right-0 top-0 bottom-0 mx-auto bg-black/80;
+    }
+
+    .modal_wrapper {
+        @apply flex justify-start items-center flex-col absolute h-[95%] w-full bottom-0 bg-white
+        rounded-t-3xl lg:px-40 px-8 pt-14 pb-72 overflow-auto;
+    }
+
+    /* GRID */
+    .projects-grid {
+        @apply grid xl:grid-cols-4 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-10 mt-10 w-full;
+    }
+
+    /* FOOTER */
+    .footer {
+        @apply flex flex-col p-4 w-full gap-20 bg-gray-50;
+    }
+
+    .footer_copyright {
+        @apply flex flex-wrap justify-between items-center text-sm font-normal w-full text-gray-500;
+    }
+
+    /* NAVBAR */
+    .navbar {
+        @apply flex items-center justify-between py-5 px-8 border-b border-gray-200 gap-4 bg-white;
+    }
+
+    /* FORMS */
+    .form {
+        @apply flex flex-col w-full max-w-5xl mx-auto gap-10 pt-12 lg:pt-24 text-lg;
+    }
+
+    .form_field-input {
+        @apply w-full p-4 rounded-xl bg-gray-100 outline-none border border-transparent focus:border-gray-300;
+    }
+
+    /* CUSTOM BUTTONS */
+    .edit-action_btn {
+        @apply p-3 text-gray-900 bg-gray-100 rounded-lg text-sm font-medium hover:bg-gray-200 transition;
+    }
+
+    .delete-action_btn {
+        @apply p-3 text-white bg-red-500 hover:bg-red-600 rounded-lg text-sm font-medium transition;
+    }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* -------------------------------------------------------
+   Utility layer (optional for short helpers)
+------------------------------------------------------- */
+@layer utilities {
+    .modal-head-text {
+        @apply text-3xl md:text-5xl font-extrabold text-left max-w-5xl w-full;
+    }
+
+    .no-result-text {
+        @apply w-full text-center my-10 px-2 text-gray-500;
+    }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
